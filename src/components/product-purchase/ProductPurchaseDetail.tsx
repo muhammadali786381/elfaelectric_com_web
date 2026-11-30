@@ -168,7 +168,13 @@ export default function ProductPurchaseDetail({ product }: { product: ProductPur
                           : "border-white/10 opacity-70 hover:border-white/30 hover:opacity-100"
                       }`}
                     >
-                      <Image src={v.thumb} alt={v.label} fill className="object-cover" sizes="90px" />
+                      <Image
+                        src={v.thumb}
+                        alt={v.label}
+                        fill
+                        className="object-contain p-1"
+                        sizes="90px"
+                      />
                       {selected ? (
                         <span className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-[2px]">
                           <Check className="h-6 w-6 text-brand-primary drop-shadow-md" strokeWidth={3} />
