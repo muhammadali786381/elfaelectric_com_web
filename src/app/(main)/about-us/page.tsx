@@ -187,7 +187,7 @@ export default function AboutUsPage() {
                     src={value.img}
                     alt={value.title}
                     fill
-                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                    className="object-cover object-bottom origin-bottom scale-[1.3] lg:scale-[1.5] transition-transform duration-1000 group-hover:scale-[1.37] lg:group-hover:scale-[1.58]"
                     sizes="(max-width: 1024px) 100vw, 25vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/55 to-[#050505]/15 transition-colors duration-500 group-hover:from-[#050505] group-hover:via-[#050505]/75 group-hover:to-[#050505]/45" />
@@ -210,9 +210,9 @@ export default function AboutUsPage() {
           <div className="max-w-[1360px] mx-auto px-4 sm:px-6 relative z-10">
             {/* Centered Heading */}
             <FadeIn variant="fadeInUp" speed="normal" className="text-center mb-10 sm:mb-14">
-              <p className="font-roboto mb-3 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.25em] text-brand-primary">
+              {/* <p className="font-roboto mb-3 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.25em] text-brand-primary">
                 The Edge
-              </p>
+              </p> */}
               <h2 className="font-montserrat text-[36px] sm:text-[48px] lg:text-[56px] font-black uppercase italic leading-[1.1] tracking-tighter text-white">
                 Built Around <span className="text-brand-primary drop-shadow-[0_0_25px_rgba(0,200,83,0.35)]">Your Needs</span>
               </h2>
