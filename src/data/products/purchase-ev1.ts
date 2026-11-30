@@ -17,10 +17,22 @@ export const purchaseEv1: ProductPurchase = {
   variantLabel: "Scooty Color",
   variants: [
     {
+      id: "ev-1-scooty-white",
+      label: "White",
+      thumb: `${P}/whiteprodscooty.png`,
+      image: `${P}/whiteprodscooty.png`,
+    },
+    {
       id: "ev-1-scooty-silver",
-      label: "EV-1 Scooty Silver",
-      thumb: `${P}/thumb-silver.png`,
-      image: `${P}/silver.png`,
+      label: "Silver",
+      thumb: `${P}/silverprodscooty.png`,
+      image: `${P}/silverprodscooty.png`,
+    },
+    {
+      id: "ev-1-scooty-red",
+      label: "Red",
+      thumb: `${P}/redevpro.png`,
+      image: `${P}/redevpro.png`,
     },
   ],
   installmentHref: "/scooty-instalment",

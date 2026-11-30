@@ -54,7 +54,7 @@ const faqs = [
     a: (
       <>
         Absolutely!{" "}
-        <Link href="/our-locations" className="text-[#cc3366] underline hover:no-underline">
+        <Link href="/our-locations" className="text-[#CC5500] underline hover:no-underline">
           Learn more about our dealership program.
         </Link>
       </>

@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, useMotionValue, useAnimationFrame, animate, AnimatePresence } from "framer-motion";
-import { Play, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import PlayButton from "@/components/ui/PlayButton";
 
 interface VideoCard {
@@ -291,36 +291,6 @@ export default function ZigzagGallery({
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <PlayButton />
           </div>
-
-          {/* Duration badge */}
-          <div className="absolute top-4 right-4 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
-            {card.duration}
-          </div>
-
-          {/* Card number */}
-          <div className="absolute top-4 left-4 font-black text-[60px] leading-none text-white/5 select-none">
-            {String((card.id % baseCards.length) + 1).padStart(2, "0")}
-          </div>
-
-          {/* Bottom info */}
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 pb-4 pt-12">
-            <h3 className="font-montserrat font-bold text-[14px] leading-tight text-white mb-2">
-              {card.title}
-            </h3>
-            <div className="flex items-center gap-2">
-              <div className="h-6 w-6 rounded-full bg-[#00E573]/20 flex items-center justify-center border border-[#00E573]/30 shrink-0">
-                <span className="text-[9px] font-bold text-[#00E573]">
-                  {card.customer.charAt(0)}
-                </span>
-              </div>
-              <div className="font-roboto min-w-0">
-                <p className="text-[11px] font-semibold text-white truncate">{card.customer}</p>
-                <p className="text-[10px] text-white/50 truncate">
-                  {card.city} · {card.model}
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </motion.div>
     );
@@ -413,15 +383,6 @@ export default function ZigzagGallery({
             </button>
           </div>
         </div>
-
-        {/* Pause indicator */}
-        {isHovered && (
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-1.5 py-1 px-3 rounded-full bg-black/40 backdrop-blur-sm border border-white/10 text-[10px] text-white/40 tracking-widest uppercase">
-            <span className="w-1 h-2.5 bg-white/40 rounded-sm" />
-            <span className="w-1 h-2.5 bg-white/40 rounded-sm" />
-            <span className="ml-1">paused</span>
-          </div>
-        )}
       </div>
 
       {/* Video Modal */}
