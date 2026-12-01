@@ -39,7 +39,7 @@ const faqs = [
     a: (
       <>
         Contact ELFA Electric Pakistan via phone, WhatsApp, or visit our{" "}
-        <Link href="/book-a-test-ride" className="text-[#cc3366] underline hover:no-underline">
+        <Link href="/book-a-test-ride" className="text-[#CC5500] underline hover:no-underline">
           electric bike showroom.
         </Link>
       </>
