@@ -391,7 +391,9 @@ iframe[src*="digistartup.io"]::-webkit-scrollbar {
 /* Cross-origin players do not forward pointer movement to our follower.
    Use the native cursor throughout the video dialog, including its controls. */
 .hide-cursor [data-native-cursor],
-.hide-cursor [data-native-cursor] * {
+.hide-cursor [data-native-cursor] *,
+.hide-cursor [data-native-cursor-zone],
+.hide-cursor [data-native-cursor-zone] * {
   cursor: auto !important;
 }
 .hide-cursor [data-native-cursor] a,
@@ -399,6 +401,9 @@ iframe[src*="digistartup.io"]::-webkit-scrollbar {
 .hide-cursor [data-native-cursor] button,
 .hide-cursor [data-native-cursor] button * {
   cursor: pointer !important;
+}
+.hide-cursor.over-embed [data-custom-cursor] {
+  display: none;
 }
 .hide-cursor:has([data-native-cursor]) [data-custom-cursor] {
   display: none;

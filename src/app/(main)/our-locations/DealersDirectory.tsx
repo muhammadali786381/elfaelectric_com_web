@@ -30,6 +30,7 @@ export const CITIES = [
   "Rahim Yar Khan",
   "Rawalpindi",
   "Sahiwal",
+  "Peshawar",
 ] as const;
 
 export type City = (typeof CITIES)[number];
@@ -187,6 +188,14 @@ export const dealersByCity: Record<City, Dealer[]> = {
       address: "Shop No. 24, Opposite Rana Property Advisor, Main Market, Johar Town, Sahiwal.",
       phones: ["+92 315 9692974"],
       mapLink: "https://maps.app.goo.gl/9L2siT9yeew8tc766?g_st=iw",
+    },
+  ],
+  Peshawar: [
+    {
+      name: "ELFA Electric Khyber 3S Center",
+      address: "Khyber Plaza, Ground Floor, Opposite Allied Bank Limited, Dalazak Link Road, Main Kabotar Chowk, Peshawar.",
+      phones: ["+92 326 0782827"],
+      mapLink: "https://maps.app.goo.gl/4KnpWipJABJRLZkr9?g_st=ac",
     },
   ],
 };

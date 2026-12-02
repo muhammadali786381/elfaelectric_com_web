@@ -32,6 +32,8 @@ const DEALER_COORDS: Record<string, [number, number]> = {
   "New Madina Auto Centre":   [28.420, 70.296],
   // Rawalpindi dealers
   "The EV Store":             [33.606, 73.048],
+  // Peshawar dealers
+  "ELFA Electric Khyber 3S Center": [34.0151, 71.5249],
 };
 
 interface MapProps {
