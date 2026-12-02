@@ -3,6 +3,7 @@ import Script from "next/script";
 import FlipButton from "@/components/ui/FlipButton";
 import SecondaryHero from "@/components/sections/SecondaryHero";
 import JoinRevolutionCTA from "@/components/sections/JoinRevolutionCTA";
+import BookingEmbed from "@/components/ui/BookingEmbed";
 import { FadeIn } from "@/components/motion/FadeIn";
 
 export const metadata: Metadata = {
@@ -157,12 +158,9 @@ export default function BookTestRidePage() {
             </p>
           </FadeIn>
           <div className="w-full overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] p-2 sm:p-4 backdrop-blur-xl">
-            <iframe
-              src="https://app.digistartupgroup.com/widget/booking/f0FdDh2Z0n2Zam9VcR4t" 
-              style={{ width: "100%", height: "800px", border: "none", overflow: "hidden" }} 
-              scrolling="no" 
+            <BookingEmbed
+              src="https://app.digistartupgroup.com/widget/booking/f0FdDh2Z0n2Zam9VcR4t"
               id="f0FdDh2Z0n2Zam9VcR4t"
-              className="bg-transparent rounded-xl w-full"
             />
             <Script src="https://app.digistartupgroup.com/js/form_embed.js" strategy="afterInteractive" />
           </div>
