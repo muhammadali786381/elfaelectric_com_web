@@ -177,9 +177,9 @@ export default function Footer() {
                     Office Location
                   </p>
                   <p className="font-poppins transition-all hover:text-brand-primary mt-1 text-[14px] font-normal leading-relaxed text-text-primary/90">
-                    C3i GA-70-A3, Korangi Creek Industrial Park
+                    Plot No. GJ-08-A3, Industrial Park 
                     <br />
-                    Korangi, Karachi, Sindh
+                    Korangi Creek, Karachi pakistan
                   </p>
                 </div>
               </li>

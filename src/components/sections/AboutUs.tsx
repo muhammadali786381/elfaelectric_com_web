@@ -7,7 +7,7 @@ import FlipButton from "@/components/ui/FlipButton";
 
 export default function AboutUs() {
   return (
-    <section className="relative overflow-hidden bg-bg-primary pb-20 pt-0 lg:pb-28">
+    <section className="relative overflow-hidden bg-bg-primary pt-12 pb-12 lg:pt-26 lg:pb-26">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.05]"
@@ -16,7 +16,7 @@ export default function AboutUs() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center justify-center px-4 sm:px-6">
         <FadeIn variant="fadeInUp" speed="slow" className="flex w-full flex-col items-center text-center">
-          <div className="mb-5 h-1 w-12 rounded-full bg-brand-primary" />
+         
 
           <h2 className="section-heading mb-5 text-balance text-white sm:mb-6">
             About <span className="text-brand-primary">ELFA</span> Electric
@@ -24,10 +24,7 @@ export default function AboutUs() {
 
           <div className="mb-8 flex w-full max-w-[1120px] flex-col gap-4 sm:mb-9 sm:gap-5">
             <p className="font-roboto text-[17px] leading-[1.65] text-white/90 sm:text-[18px] lg:text-[19px] lg:leading-[1.7]">
-              Born under EV Technologies at Wavetec, ELFA Electric is committed to making mobility more sustainable,
-              affordable, and accessible through innovative electric solutions. Our electric motorcycles are
-              thoughtfully designed, engineered, and rigorously tested for local roads, combining quality components
-              with reliable performance to make every ride count.
+              Born under EV Technologies at Wavetec, ELFA Electric brings together engineering expertise, quality components, and rigorous testing to create electric motorcycles built for Pakistan&apos;s roads. With a commitment to quality, reliability, and continuous innovation, we aim to make every ride dependable and every journey worthwhile.
             </p>
           </div>
           

@@ -127,10 +127,11 @@ export default function BookTestRidePage() {
         >
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="font-montserrat text-[22px] sm:text-[28px] md:text-[32px] lg:text-[36px] font-bold uppercase tracking-tight text-white sm:whitespace-nowrap">
-              FIND YOUR NEAREST <span className="text-brand-primary">TEST RIDE LOCATION</span>
+              Visit Us & Take a <span className="text-brand-primary">TEST RIDE </span>
             </h2>
             <p className="font-roboto mt-4 text-[15px] leading-relaxed text-white/70 sm:text-[17px]">
-              Explore ELFA test ride locations and select the one most convenient for you.
+              Thinking about making the switch to electric? Visit your nearest location to explore our bikes, learn more about their features, and take a test ride to find the right fit for your everyday commute.
+
             </p>
             <div className="mt-8 flex justify-center">
               <FlipButton
@@ -147,7 +148,7 @@ export default function BookTestRidePage() {
       </section>
 
       {/* 5. BOOK YOUR TEST RIDE (Calendar & Form) */}
-      <section id="booking" className="py-8 sm:py-12">
+      {/* <section id="booking" className="py-8 sm:py-12">
         <div className="mx-auto w-full max-w-container px-4 sm:px-6">
           <FadeIn variant="fadeInUp" speed="normal" className="text-center mb-8 sm:mb-10">
             <h2 className="font-montserrat mb-3 text-[28px] font-black uppercase italic tracking-tight text-white sm:text-[36px] lg:text-[44px]">
@@ -165,7 +166,7 @@ export default function BookTestRidePage() {
             <Script src="https://app.digistartupgroup.com/js/form_embed.js" strategy="afterInteractive" />
           </div>
         </div>
-      </section>
+      </section> */}
 
       <JoinRevolutionCTA secondaryButtonText="" />
     </main>

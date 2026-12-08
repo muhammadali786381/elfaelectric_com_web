@@ -6,7 +6,7 @@ import AboutUs from "@/components/sections/AboutUs";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import InteractiveProductShowcase from "@/components/sections/InteractiveProductShowcase";
 import Solutions from "@/components/sections/Solutions";
-import SavingsCalculator from "@/components/sections/SavingsCalculator";
+import SavingsCalculator from "@/components/sections/SavingsCalculatorCard";
 import OriginalTestimonials from "@/components/sections/Testimonials";
 import CustomerTestimonials from "@/components/sections/CustomerTestimonials";
 import Welcome from "@/components/sections/Welcome";
@@ -38,8 +38,8 @@ export default function Home() {
         <Hero />
         <CityMarquee />
         <SpinningBolt />
-        <AboutUs />
         <WhyChooseUs />
+        <AboutUs />
         <InteractiveProductShowcase />
         <SavingsCalculator />
         <Solutions />
