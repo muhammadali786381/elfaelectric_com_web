@@ -7,7 +7,7 @@ import ProductMobileApp from "@/components/product/ProductMobileApp";
 import ProductSpecs from "@/components/product/ProductSpecs";
 import ProductGallery from "@/components/product/ProductGallery";
 import ReelsCarousel from "@/components/sections/ReelsCarousel";
-import SavingsCalculator from "@/components/sections/SavingsCalculator";
+import SavingsCalculator from "@/components/sections/SavingsCalculatorCard";
 import { videoLinks } from "@/data/video-links";
 import CustomerTestimonials from "@/components/sections/CustomerTestimonials";
 import AdventureCTA from "@/components/sections/AdventureCTA";

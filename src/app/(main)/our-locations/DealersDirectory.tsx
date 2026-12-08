@@ -136,6 +136,13 @@ export const dealersByCity: Record<City, Dealer[]> = {
       phones: ["0370-1335134"],
       mapQuery: "BlueChip Technologies Gulistan-e-Jauhar Karachi",
     },
+    {
+      name: "Dost EV",
+      address: "Shop No. 3, SB-37, Usman Plaza, Block 13B, Main University Road, Karachi, opposite Bait-ul-Mukarram Masjid",
+      phones: ["+92 336 2210388"],
+      mapLink: "https://www.google.com/maps/place/24%C2%B054'26.9%22N+67%C2%B004'55.2%22E/@24.9074638,67.0794115,17z/data=!3m1!4b1!4m4!3m3!8m2!3d24.9074638!4d67.0819864",
+      coordinates: [24.9074638, 67.0819864],
+    },
 
   ],
   Hyderabad: [

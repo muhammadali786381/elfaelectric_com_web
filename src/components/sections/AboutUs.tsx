@@ -24,10 +24,7 @@ export default function AboutUs() {
 
           <div className="mb-8 flex w-full max-w-[1120px] flex-col gap-4 sm:mb-9 sm:gap-5">
             <p className="font-roboto text-[17px] leading-[1.65] text-white/90 sm:text-[18px] lg:text-[19px] lg:leading-[1.7]">
-              Born under EV Technologies at Wavetec, ELFA Electric is committed to making mobility more sustainable,
-              affordable, and accessible through innovative electric solutions. Our electric motorcycles are
-              thoughtfully designed, engineered, and rigorously tested for local roads, combining quality components
-              with reliable performance to make every ride count.
+              Born under EV Technologies at Wavetec, ELFA Electric brings together engineering expertise, quality components, and rigorous testing to create electric motorcycles built for Pakistan&apos;s roads. With a commitment to quality, reliability, and continuous innovation, we aim to make every ride dependable and every journey worthwhile.
             </p>
           </div>
           
