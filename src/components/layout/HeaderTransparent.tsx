@@ -320,7 +320,7 @@ export default function HeaderTransparent() {
               icon={<User className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />}
               className="font-roboto hidden h-9 whitespace-nowrap !bg-[#1a1a1a] px-4 text-[11px] font-semibold tracking-[1px] lg:inline-flex 2xl:h-10 2xl:text-[12px] border border-white/5 hover:!border-[#CC5500] hover:!bg-[#CC5500] hover:!text-white"
             >
-              Login
+              App Login
             </FlipButton>
 
             {/* Desktop only — mobile CTA is in the hamburger menu */}
@@ -461,7 +461,7 @@ export default function HeaderTransparent() {
                 className="font-montserrat flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-black px-6 text-[14px] font-bold tracking-[1px] uppercase text-black transition-colors hover:bg-black hover:text-white active:scale-95"
               >
                 <User className="h-5 w-5" />
-                Login
+                App Login
               </Link>
               <Link
                 href="/book-a-test-ride"

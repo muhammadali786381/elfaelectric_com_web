@@ -13,16 +13,18 @@ import { productCardData } from "@/components/sections/ProductShowcase";
 const imageSizes = "(max-width: 767px) 102vw, (max-width: 1595px) 94vw, 1500px";
 const scootySrc = "/assets/images/hero/whitescootyheromain.png";
 const { props: scootyPreload } = getImageProps({ src: scootySrc, alt: "", fill: true, sizes: imageSizes });
-const hoverImages = {
+const vehicleColors = {
   ev125: [
+    "/assets/images/hero/ELFA EV-125 motorcycle with soft ground shadow-1.png",
     "/assets/images/hero/Silver EV-125 electric bike.png",
     "/assets/images/hero/Metallic red ELFA EV-125 motorcycle.png",
   ],
   ev1: [
+    scootySrc,
     "/assets/images/hero/redscootyheromain.png",
     "/assets/images/hero/silverscootyhero.png",
   ],
-};
+} as const;
 const sweepDuration = 0.9;
 const revealMask = "linear-gradient(90deg, black 45%, transparent 55%)";
 const concealMask = "linear-gradient(90deg, transparent 45%, black 55%)";
@@ -113,7 +115,7 @@ export default function HeroRestyled() {
   const [selected, setSelected] = useState(0);
   const [focused, setFocused] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const [hoverIndex, setHoverIndex] = useState({ ev125: 1, ev1: 1 });
+  const [hoverIndices, setHoverIndices] = useState({ ev125: 0, ev1: 0 });
   const [sweeping, setSweeping] = useState(false);
   const [hold, setHold] = useState(0);
   const product = productCardData[selected];
@@ -137,8 +139,15 @@ export default function HeroRestyled() {
     return () => window.clearInterval(timer);
   }, [ready, inView, focused, hovered, reducedMotion, hold]);
 
+  useEffect(() => {
+    if (!sweeping) return;
+    const fallback = window.setTimeout(() => setSweeping(false), 1100);
+    return () => window.clearTimeout(fallback);
+  }, [sweeping]);
+
   const go = (direction: 1 | -1) => {
     setSelected(index => (index + direction + productCardData.length) % productCardData.length);
+    setHovered(false);
     setSweeping(true);
     setHold(value => value + 1);
   };
@@ -251,7 +260,7 @@ export default function HeroRestyled() {
             const active = model.id === product.id;
             const modelIsBike = model.id === "ev125";
             const modelKey = modelIsBike ? "ev125" : "ev1";
-            const showHoverColor = active && hovered && !sweeping;
+            const activeColorIndex = active && hovered && !sweeping ? hoverIndices[modelKey] : 0;
             return (
           <motion.div key={model.id} data-hero-vehicle={model.id} aria-hidden={!active}
             className="absolute inset-0" initial={false}
@@ -262,44 +271,31 @@ export default function HeroRestyled() {
               maskSize: "300% 100%",
               maskRepeat: "no-repeat",
               visibility: active || sweeping ? "visible" : "hidden",
-              pointerEvents: sweeping ? "none" : "auto",
+              pointerEvents: active && !sweeping ? "auto" : "none",
             }}>
           <div
             className="absolute inset-x-[15%] inset-y-[20%] z-50"
             onMouseEnter={() => {
-              setHoverIndex(indices => ({
-                ...indices,
-                [modelKey]: (indices[modelKey] + 1) % hoverImages[modelKey].length,
-              }));
               setHovered(true);
+              setHoverIndices(indices => ({
+                ...indices,
+                [modelKey]: indices[modelKey] === 1 ? 2 : 1,
+              }));
             }}
             onMouseLeave={() => setHovered(false)}
           />
 
-          <div className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${showHoverColor ? "opacity-0" : "opacity-100"}`}>
-            <Image
-              src={modelIsBike
-                ? "/assets/images/hero/ELFA EV-125 motorcycle with soft ground shadow-1.png"
-                : scootySrc}
-              alt={model.name}
-              fill
-              preload={modelIsBike}
-              loading={modelIsBike ? undefined : "eager"}
-              className="object-contain object-center drop-shadow-2xl lg:object-bottom"
-              sizes={imageSizes}
-            />
-          </div>
-
-          {hoverImages[modelKey].map((src, index) => (
+          {vehicleColors[modelKey].map((src, index) => (
             <div
               key={src}
-              className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${showHoverColor && index === hoverIndex[modelKey] ? "opacity-100" : "opacity-0"}`}
+              className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${index === activeColorIndex ? "opacity-100" : "opacity-0"}`}
             >
               <Image
                 src={src}
-                alt=""
+                alt={index === 0 ? model.name : ""}
                 fill
-                loading="eager"
+                preload={index === 0 ? modelIsBike : undefined}
+                loading={index === 0 && modelIsBike ? undefined : "eager"}
                 className="object-contain object-center drop-shadow-2xl lg:object-bottom"
                 sizes={imageSizes}
               />

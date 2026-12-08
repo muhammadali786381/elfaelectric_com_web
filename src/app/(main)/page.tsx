@@ -38,8 +38,8 @@ export default function Home() {
         <Hero />
         <CityMarquee />
         <SpinningBolt />
-        <AboutUs />
         <WhyChooseUs />
+        <AboutUs />
         <InteractiveProductShowcase />
         <SavingsCalculator />
         <Solutions />
