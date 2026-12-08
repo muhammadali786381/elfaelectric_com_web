@@ -122,7 +122,7 @@ function KmSlider({ value, onChange }: { value: number; onChange: (n: number) =>
           type="range"
           min={SLIDER_MIN}
           max={SLIDER_MAX}
-          step={1}
+          step={5}
           value={clamped}
           onChange={(e) => onChange(Number(e.target.value))}
           aria-label="Daily distance in km"
@@ -184,8 +184,9 @@ export default function SavingsCalculatorCard({ productId }: { productId?: "ev12
   const [dailyKm, setDailyKm] = useState(50);
 
   // Petrol cost per km minus ELFA electricity cost per km.
-  const savedPerKm = PETROL_PRICE / model.kmPerLitrePetrol - UNIT_PRICE / model.kmPerUnitElfa;
-  const daily = dailyKm * savedPerKm;
+  const petrolDaily = (dailyKm * PETROL_PRICE) / model.kmPerLitrePetrol;
+  const chargeDaily = (dailyKm * UNIT_PRICE) / model.kmPerUnitElfa;
+  const daily = petrolDaily - chargeDaily;
   const yearly = daily * 365;
   const monthly = yearly / 12;
 
@@ -200,10 +201,13 @@ export default function SavingsCalculatorCard({ productId }: { productId?: "ev12
   return (
     <section className="relative bg-bg-primary py-8 sm:py-16">
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
-        <div
-          aria-label="Savings calculator"
-          className="rounded-3xl border border-white/[0.08] bg-[#0c0c0c] p-5 sm:px-8 sm:py-6"
-        >
+        {/* outer shell: first border */}
+        <div className="rounded-[28px] border border-white/[0.1] bg-[#080808] p-1.5">
+          {/* inner panel: second border, radius = 28 - 6 */}
+          <div
+            aria-label="Savings calculator"
+            className="rounded-[22px] border border-white/[0.08] bg-[#0c0c0c] p-5 sm:px-8 sm:py-6"
+          >
           {/* header */}
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
             <h3 className="font-montserrat text-xl font-bold leading-tight text-white sm:text-3xl">
@@ -237,7 +241,11 @@ export default function SavingsCalculatorCard({ productId }: { productId?: "ev12
                   <RollingNumber value={daily} />
                 </span>
               </p>
-              <p className="font-roboto mt-2 text-xs text-white/40">every day you ride {dailyKm} km instead of using petrol</p>
+              <p className="font-roboto mt-3 text-sm text-white/50">
+                Rs <span className="tabular-nums text-white/70 line-through decoration-white/40">{fmt(petrolDaily)}</span> on
+                petrol vs Rs <span className="tabular-nums font-semibold text-white">{fmt(chargeDaily)}</span> charging,{" "}
+                every {dailyKm} km day
+              </p>
             </div>
 
             {/* monthly + yearly: supporting numbers */}
@@ -259,10 +267,15 @@ export default function SavingsCalculatorCard({ productId }: { productId?: "ev12
 
           {/* footer */}
           <div className="mt-4 flex flex-col gap-4 border-t border-white/[0.08] pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-roboto text-sm text-brand-primary sm:whitespace-nowrap">
-              {paybackMonths !== null
-                ? `Ride electric today, your ${model.short} pays for itself in about ${paybackMonths} months`
-                : `Ride electric today with the ${model.short}`}
+            <p className="font-roboto text-sm text-white/55 sm:whitespace-nowrap">
+              {paybackMonths !== null ? (
+                <>
+                  Ride electric today, your {model.short} pays for itself in about{" "}
+                  <span className="font-semibold text-brand-primary">{paybackMonths} months</span>
+                </>
+              ) : (
+                <>Ride electric today with the {model.short}</>
+              )}
             </p>
             <FlipButton
               href={model.buyHref}
@@ -272,6 +285,7 @@ export default function SavingsCalculatorCard({ productId }: { productId?: "ev12
             >
               Buy Now
             </FlipButton>
+          </div>
           </div>
         </div>
       </div>
