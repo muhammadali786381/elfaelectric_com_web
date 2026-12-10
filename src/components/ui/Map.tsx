@@ -28,8 +28,6 @@ const DEALER_COORDS: Record<string, [number, number]> = {
   "Hyderabad EV's":           [25.365, 68.357],
   // Lahore dealers
   "ROZ Shopping Center":      [31.573, 74.296],
-  // Multan service centers
-  "Usama Autoz":              [30.2367708, 71.5559443],
   // Rahim Yar Khan dealers
   "New Madina Auto Centre":   [28.420, 70.296],
   // Rawalpindi dealers
@@ -128,7 +126,7 @@ export default function MapComponent({ dealers, activeDealer }: MapProps) {
             maxWidth: 280,
           }).setContent(`
             <div style="background:#111; color:#fff; border: 1px solid rgba(255,255,255,0.1); border-radius:8px; padding:14px; font-family: system-ui, sans-serif;">
-              <div style="color:#00C853; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px;">${dealer.serviceCenter ? "ELFA Service Center" : "ELFA Authorized Dealer"}</div>
+              <div style="color:#00C853; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px;">ELFA Authorized Dealer</div>
               <h3 style="font-size:16px; font-weight:700; margin:0 0 8px 0;">${dealer.name}</h3>
               <p style="font-size:13px; color:rgba(255,255,255,0.7); margin:0 0 10px 0; line-height:1.5;">${dealer.address}</p>
               <p style="font-size:14px; font-weight:600; color:#00C853; margin:0 0 12px 0;">${dealer.phones[0]}</p>
@@ -200,7 +198,7 @@ export default function MapComponent({ dealers, activeDealer }: MapProps) {
           maxWidth: 280,
         }).setContent(`
           <div style="background:#111; color:#fff; border: 1px solid rgba(255,255,255,0.1); border-radius:8px; padding:14px; font-family: system-ui, sans-serif;">
-            <div style="color:#00C853; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px;">${dealer.serviceCenter ? "ELFA Service Center" : "ELFA Authorized Dealer"}</div>
+            <div style="color:#00C853; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px;">ELFA Authorized Dealer</div>
             <h3 style="font-size:16px; font-weight:700; margin:0 0 8px 0;">${dealer.name}</h3>
             <p style="font-size:13px; color:rgba(255,255,255,0.7); margin:0 0 10px 0; line-height:1.5;">${dealer.address}</p>
             <p style="font-size:14px; font-weight:600; color:#00C853; margin:0 0 12px 0;">${dealer.phones[0]}</p>
