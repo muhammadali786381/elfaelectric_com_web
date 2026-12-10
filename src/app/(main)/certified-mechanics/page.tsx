@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import SecondaryHero from "@/components/sections/SecondaryHero";
 import { FadeIn } from "@/components/motion/FadeIn";
 
@@ -56,6 +56,13 @@ const mechanics = [
     phones: ["+92 315 9692974"],
     location: "Shop No. 24, Opposite Rana Property Advisor, Main Market, Johar Town, Sahiwal.",
     mapLink: "https://maps.app.goo.gl/9L2siT9yeew8tc766?g_st=iw",
+  },
+  {
+    name: "Usama Autoz",
+    phones: ["0322 6680014"],
+    location: "Usama Autoz, Near New Katchery, Matital Road, Multan",
+    mapLink: "https://maps.app.goo.gl/BWmaJB51KGhXHKN16",
+    email: "rajpoot.hamza9988@gmail.com",
   },
 ];
 
@@ -123,6 +130,17 @@ export default function CertifiedMechanicsPage() {
                         {m.location}
                       </a>
                     </div>
+                    {m.email && (
+                      <div className="flex items-start gap-2.5">
+                        <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" strokeWidth={2.5} />
+                        <a
+                          href={`mailto:${m.email}`}
+                          className="font-roboto break-all text-[15px] leading-snug text-white/70 underline underline-offset-2 transition-colors hover:text-brand-primary sm:text-[16px]"
+                        >
+                          {m.email}
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </FadeIn>
               ))}
