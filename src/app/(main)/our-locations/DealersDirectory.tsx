@@ -18,6 +18,7 @@ export type Dealer = {
   address: string;
   phones: string[];
   email?: string;
+  serviceCenter?: boolean;
   mapQuery?: string;
   mapLink?: string;
   coordinates?: [number, number];
@@ -27,6 +28,7 @@ export const CITIES = [
   "Karachi",
   "Hyderabad",
   "Lahore",
+  "Multan",
   "Rahim Yar Khan",
   "Rawalpindi",
   "Sahiwal",
@@ -173,6 +175,16 @@ export const dealersByCity: Record<City, Dealer[]> = {
       mapQuery: "ROZ Shopping Center Shalamar Link Road Lahore",
     },
   ],
+  Multan: [
+    {
+      name: "Usama Autoz",
+      address: "Usama Autoz, Near New Katchery, Matital Road, Multan",
+      phones: ["0322 6680014"],
+      email: "rajpoot.hamza9988@gmail.com",
+      serviceCenter: true,
+      mapLink: "https://maps.app.goo.gl/BWmaJB51KGhXHKN16",
+    },
+  ],
   "Rahim Yar Khan": [
     {
       name: "New Madina Auto Centre",
@@ -251,7 +263,7 @@ function DealerCard({
       <div className="flex items-center gap-2">
         <MapPin className="h-3.5 w-3.5 text-brand-primary" strokeWidth={2.5} />
         <span className="font-roboto text-[11px] font-bold uppercase tracking-[2px] text-brand-primary">
-          {city}
+          {city}{dealer.serviceCenter && " · Service Center"}
         </span>
       </div>
 
@@ -291,10 +303,12 @@ function DealerCard({
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Clock className="h-4 w-4 shrink-0 text-white/30" strokeWidth={1.5} />
-          <span className="font-roboto text-[13px] leading-snug text-white/50">Mon – Sat, 11:00 am – 8:00 pm</span>
-        </div>
+        {!dealer.serviceCenter && (
+          <div className="flex items-center gap-3">
+            <Clock className="h-4 w-4 shrink-0 text-white/30" strokeWidth={1.5} />
+            <span className="font-roboto text-[13px] leading-snug text-white/50">Mon – Sat, 11:00 am – 8:00 pm</span>
+          </div>
+        )}
       </div>
 
       {/* Action buttons */}
@@ -311,16 +325,18 @@ function DealerCard({
         >
           Directions
         </FlipButton>
-        <FlipButton
-          shape="cut"
-          href="/book-a-test-ride"
-          onClick={(e) => e.stopPropagation()}
-          variant="primary"
-          icon={<CalendarCheck className="h-3 w-3" strokeWidth={2.5} />}
-          className="rounded-[3px] px-3 py-1.5 text-[11px] tracking-wider"
-        >
-          Test Ride
-        </FlipButton>
+        {!dealer.serviceCenter && (
+          <FlipButton
+            shape="cut"
+            href="/book-a-test-ride"
+            onClick={(e) => e.stopPropagation()}
+            variant="primary"
+            icon={<CalendarCheck className="h-3 w-3" strokeWidth={2.5} />}
+            className="rounded-[3px] px-3 py-1.5 text-[11px] tracking-wider"
+          >
+            Test Ride
+          </FlipButton>
+        )}
         <FlipButton
           shape="cut"
           href={`https://wa.me/${whatsappNum}`}

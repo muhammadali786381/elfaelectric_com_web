@@ -10,17 +10,17 @@ const whyChooseUs = [
   {
     icon: Cpu,
     label: "Quality You Can Trust",
-    desc: "Built with reliable components and tested for consistent everyday performance.",
+    desc: "Built with carefully selected components and tested to deliver consistent, reliable performance.",
   },
   {
     icon: Zap,
     label: "Cost-Effective Ownership",
-    desc: "Enjoy modern features, dependable performance and lower running costs.",
+    desc: "Enjoy dependable performance, modern features, and lower running costs.",
   },
   {
     icon: Shield,
     label: "After-Sales Support",
-    desc: "Get dedicated assistance throughout your ownership journey.",
+    desc: "Get dedicated assistance and support throughout your ELFA ownership journey.",
   },
 ];
 
@@ -87,9 +87,12 @@ export default function WhyChooseUs() {
         {/* Why Choose Us Grid */}
         <FadeIn variant="fadeIn" speed="slow">
           <div className="mb-12">
-            <h2 className="section-heading mb-8 text-center text-white text-balance">
-              Why <span className="text-brand-primary">Choose</span> ELFA Electric?
+            <h2 className="section-heading mb-4 text-center text-white text-balance">
+              Built with Quality. <span className="text-brand-primary">Backed by Reliability.</span>
             </h2>
+            <p className="mb-8 text-center font-roboto text-[16px] leading-relaxed text-white/70 sm:text-[18px]">
+              At ELFA, quality goes beyond the product. From carefully selected components and thoughtful engineering to rigorous testing, every detail is considered to deliver reliable performance on local roads.
+            </p>
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
               {whyChooseUs.map((item) => (
                 <FeatureItem key={item.label} item={item} />
