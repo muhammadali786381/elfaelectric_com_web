@@ -3,6 +3,7 @@ import Image from "next/image";
 import Marquee from "@/components/sections/Marquee";
 import { FadeIn } from "@/components/motion/FadeIn";
 import JoinRevolutionCTA from "@/components/sections/JoinRevolutionCTA";
+import SecondaryHero from "@/components/sections/SecondaryHero";
 import styles from "./CoreValues.module.css";
 
 export const metadata: Metadata = {
@@ -48,32 +49,14 @@ export default function AboutUsPage() {
   return (
     <>
       <main className="flex-1 bg-bg-primary">
-        {/* HERO: Cinematic & Minimal */}
-        <section className="relative min-h-[46dvh] lg:min-h-[52dvh] w-full flex items-center justify-center pt-28 pb-12 lg:pt-28">
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/assets/images/about/team2.jpeg"
-              alt="ELFA Team"
-              fill
-              priority
-              className="object-cover opacity-40 mix-blend-luminosity grayscale"
-              sizes="100vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-bg-primary via-bg-primary/80 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-b from-bg-primary/80 via-transparent to-transparent" />
-          </div>
-
-          <div className="relative z-10 w-full max-w-[1400px] px-6 text-center">
-            <FadeIn variant="fadeInUp" speed="slow">
-              <p className="font-roboto mb-6 text-[12px] font-bold uppercase tracking-[0.2em] text-brand-primary">
-                About ELFA Electric
-              </p>
-              <h1 className="font-montserrat text-[48px] sm:text-[64px] lg:text-[80px] font-black uppercase italic leading-[1.1] tracking-tighter text-white drop-shadow-2xl xl:whitespace-nowrap">
-                Engineering The Future.
-              </h1>
-            </FadeIn>
-          </div>
-        </section>
+        <SecondaryHero
+          titleLine1="Engineering"
+          titleLine2="The Future."
+          titleClassName="-mt-6 sm:-mt-7 text-[26px] sm:text-[46px] md:text-[56px] lg:text-[66px] xl:text-[74px] whitespace-nowrap"
+          imageSrc="/assets/images/hero4.jpeg"
+          imageAlt="ELFA Electric"
+          compact
+        />
 
         {/* WHO WE ARE - STICKY SCROLL LAYOUT */}
         <section className="relative w-full px-6 py-12 sm:py-16 max-w-[1200px] mx-auto border-t border-white/5">
