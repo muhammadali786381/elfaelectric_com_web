@@ -12,6 +12,7 @@ interface SecondaryHeroProps {
   layout?: "centered" | "split";
   compact?: boolean;
   wideDescription?: boolean;
+  titleClassName?: string;
   children?: ReactNode;
 }
 
@@ -24,6 +25,7 @@ export default function SecondaryHero({
   layout = "centered",
   compact = false,
   wideDescription = false,
+  titleClassName,
   children,
 }: SecondaryHeroProps) {
   if (layout === "split") {
@@ -85,7 +87,7 @@ export default function SecondaryHero({
       <div className="relative z-10 w-full max-w-[1200px] px-4 text-center sm:px-6 lg:px-8 mt-10">
         <FadeIn variant="fadeInUp" speed="slow">
           <h1
-            className={`font-montserrat text-[56px] font-black italic uppercase leading-[0.9] tracking-tighter text-white sm:text-[72px] lg:text-[92px] ${description ? "mb-4" : "mb-0"}`}
+            className={`font-montserrat font-black italic uppercase leading-[0.9] tracking-tighter text-white ${titleClassName ?? "text-[56px] sm:text-[72px] lg:text-[92px]"} ${description ? "mb-4" : "mb-0"}`}
           >
             {titleLine1}{" "}
             {titleLine2 && (
