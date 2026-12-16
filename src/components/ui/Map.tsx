@@ -96,7 +96,7 @@ export default function MapComponent({ dealers, activeDealer }: MapProps) {
         markersRef.current.clear();
 
         dealerList.forEach((dealer) => {
-          const coords = DEALER_COORDS[dealer.name];
+          const coords = dealer.coordinates ?? DEALER_COORDS[dealer.name];
           if (!coords) return;
 
           const icon = L.divIcon({
@@ -168,7 +168,7 @@ export default function MapComponent({ dealers, activeDealer }: MapProps) {
       markersRef.current.clear();
 
       dealers.forEach((dealer) => {
-        const coords = DEALER_COORDS[dealer.name];
+        const coords = dealer.coordinates ?? DEALER_COORDS[dealer.name];
         if (!coords) return;
 
         const icon = L.divIcon({
@@ -218,7 +218,7 @@ export default function MapComponent({ dealers, activeDealer }: MapProps) {
   useEffect(() => {
     if (!mapInstanceRef.current || !activeDealer || !isInitializedRef.current) return;
 
-    const coords = DEALER_COORDS[activeDealer.name];
+    const coords = activeDealer.coordinates ?? DEALER_COORDS[activeDealer.name];
     if (!coords) return;
 
     mapInstanceRef.current.flyTo(coords, 17, { duration: 0.8 });
