@@ -27,6 +27,7 @@ const STATIC_ROUTES: Entry[] = [
   { path: "/scooty-instalment", priority: 0.8, changeFrequency: "monthly" },
   { path: "/about-us", priority: 0.7, changeFrequency: "monthly" },
   { path: "/our-locations", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/service-centers", priority: 0.7, changeFrequency: "weekly" },
   { path: "/contact-us", priority: 0.7, changeFrequency: "monthly" },
   { path: "/book-a-test-ride", priority: 0.7, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.7, changeFrequency: "daily" },

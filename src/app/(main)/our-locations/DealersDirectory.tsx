@@ -18,6 +18,7 @@ export type Dealer = {
   address: string;
   phones: string[];
   email?: string;
+  hours?: string;
   serviceCenter?: boolean;
   mapQuery?: string;
   mapLink?: string;
@@ -27,12 +28,15 @@ export type Dealer = {
 export const CITIES = [
   "Karachi",
   "Hyderabad",
+  "Khairpur Mir's",
   "Lahore",
   "Multan",
   "Rahim Yar Khan",
   "Rawalpindi",
   "Sahiwal",
   "Peshawar",
+  "Bannu",
+  "Gilgit",
 ] as const;
 
 export type City = (typeof CITIES)[number];
@@ -43,6 +47,7 @@ export const dealersByCity: Record<City, Dealer[]> = {
       name: "Flagship Store Karachi",
       address: "Plot 1-A, Shahra-e-Faisal, PECHS Extension Block 6, Karachi 74400",
       phones: ["021-111-113-532"],
+      hours: "Mon – Sun, 11:00 am – 10:00 pm",
       mapQuery: "ELFA Electric Flagship Store Shahra-e-Faisal Karachi",
     },
     {
@@ -145,7 +150,30 @@ export const dealersByCity: Record<City, Dealer[]> = {
       mapLink: "https://www.google.com/maps/place/24%C2%B054'26.9%22N+67%C2%B004'55.2%22E/@24.9074638,67.0794115,17z/data=!3m1!4b1!4m4!3m3!8m2!3d24.9074638!4d67.0819864",
       coordinates: [24.9074638, 67.0819864],
     },
-
+    {
+      name: "Mustafa Autos",
+      address: "Shop D-4/1, Abid Square, Federal B Area, Naseerabad Block 7, Gulberg Town, Karachi, 75950, Pakistan",
+      phones: ["0339-4045050"],
+      email: "Mustafaautos2025@gmail.com",
+      mapLink: "https://maps.app.goo.gl/4JzH6zXev3Jm2bgD6",
+      coordinates: [24.929044, 67.066393],
+    },
+    {
+      name: "Gen-Z Motors",
+      address: "Shop No. A-10, KDA Flats, Phase 2, Shadman Town No. 1, Karachi Central, North Karachi Town",
+      phones: ["0371-8092332"],
+      email: "info@genzmotors.com",
+      mapLink: "https://maps.app.goo.gl/ewHikCdc4fqUjCSE9",
+      coordinates: [24.9572952, 67.0600095],
+    },
+    {
+      name: "Factory Price Shop",
+      address: "Plot No. D-20, Manghopir Road, Karachi",
+      phones: ["0300-1032091"],
+      email: "shahzad.batla@gmail.com",
+      mapLink: "https://maps.app.goo.gl/8ZkgbiFMByUfD2Bx7",
+      coordinates: [24.9196789, 67.0161043],
+    },
   ],
   Hyderabad: [
     {
@@ -165,6 +193,32 @@ export const dealersByCity: Record<City, Dealer[]> = {
       address: "101, Doctors Lane, Bohra Bazar, Saddar, Hyderabad, Sindh",
       phones: ["0333-2601652", "0333-0323669"],
       mapQuery: "Hyderabad EVs Saddar Hyderabad",
+    },
+    {
+      name: "AF Autos",
+      address: "Main Bike Market, Khokhar Muhalla, near Gol Building, Hyderabad.",
+      phones: ["0300-3048485"],
+      email: "mfaisalmmemon@gmail.com",
+      mapLink: "https://maps.app.goo.gl/wB98ad3dRzn8ixf17?g_st=aw",
+      coordinates: [25.388503, 68.366879],
+    },
+    {
+      name: "Abdullah EVs",
+      address: "Shop # 1, Memon Heights, Near Wadhu Wah Gate, Wadhu Wah, Qasimabad, Hyderabad, 71000, Pakistan",
+      phones: ["0311-3468433"],
+      email: "waheedmemon596@gmail.com",
+      mapLink: "https://maps.app.goo.gl/No4oKnk4MUWuSLdC6",
+      coordinates: [25.413666, 68.33876],
+    },
+  ],
+  "Khairpur Mir's": [
+    {
+      name: "Hasnain Motors",
+      address: "Old National Highway, Karachi Road, Near Hyder Departmental Store, Khairpur Mir's, Sindh, Pakistan",
+      phones: ["0300-2685138"],
+      email: "fidahussain7356@gmail.com",
+      mapLink: "https://maps.app.goo.gl/uysTAttCtZv9NEET9",
+      coordinates: [27.531868, 68.764071],
     },
   ],
   Lahore: [
@@ -215,6 +269,26 @@ export const dealersByCity: Record<City, Dealer[]> = {
       address: "Khyber Plaza, Ground Floor, Opposite Allied Bank Limited, Dalazak Link Road, Main Kabotar Chowk, Peshawar.",
       phones: ["+92 326 0782827"],
       mapLink: "https://maps.app.goo.gl/4KnpWipJABJRLZkr9?g_st=ac",
+    },
+  ],
+  Bannu: [
+    {
+      name: "FK Business Solution",
+      address: "Plot 10, Industrial Area Township, Distt. Bannu, KPK",
+      phones: ["0334-8858789"],
+      email: "faheemkhan789@gmail.com",
+      mapLink: "https://maps.app.goo.gl/HtmGNsvTEooohBpw8",
+      coordinates: [33.013856, 70.69323],
+    },
+  ],
+  Gilgit: [
+    {
+      name: "Everest Traders",
+      address: "Everest Traders, W983+9PH, Naveed Shaheed Rd, near Salman Garments, Gilgit",
+      phones: ["0343-5130001"],
+      email: "naeem.hunzai@gmail.com",
+      mapLink: "https://maps.app.goo.gl/qeTaNboCvZp5uCwV8",
+      coordinates: [35.916075, 74.354325],
     },
   ],
 };
@@ -306,7 +380,9 @@ function DealerCard({
         {!dealer.serviceCenter && (
           <div className="flex items-center gap-3">
             <Clock className="h-4 w-4 shrink-0 text-white/30" strokeWidth={1.5} />
-            <span className="font-roboto text-[13px] leading-snug text-white/50">Mon – Sat, 11:00 am – 8:00 pm</span>
+            <span className="font-roboto text-[13px] leading-snug text-white/50">
+              {dealer.hours ?? "Mon – Sat, 11:00 am – 8:00 pm"}
+            </span>
           </div>
         )}
       </div>

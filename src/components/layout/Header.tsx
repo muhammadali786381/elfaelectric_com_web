@@ -9,7 +9,21 @@ import FlipButton from "@/components/ui/FlipButton";
 import BookmarkButton from "@/components/ui/BookmarkButton";
 import GlassSurface from "@/components/ui/GlassSurface";
 
-const navLinks = [
+type NavDropdownItem = {
+  label: string;
+  href: string;
+  icon?: string;
+  mobileIcon?: string;
+};
+
+type NavLink = {
+  label: string;
+  href: string;
+  hasDropdown?: boolean;
+  dropdown?: NavDropdownItem[];
+};
+
+const navLinks: NavLink[] = [
   {
     label: "Products",
     href: "#",
@@ -19,7 +33,15 @@ const navLinks = [
       { label: "EV-1 Scooty", href: "/scooty-ev-1", icon: "/scooty1.png", mobileIcon: "/scootyblack.png" },
     ],
   },
-  { label: "Locations", href: "/our-locations" },
+  {
+    label: "Locations",
+    href: "/our-locations",
+    hasDropdown: true,
+    dropdown: [
+      { label: "Our Locations", href: "/our-locations" },
+      { label: "Service Centers", href: "/service-centers" },
+    ],
+  },
   { label: "Financing", href: "/financing-partners" },
   { label: "EV Education", href: "/ev-education" },
   { label: "About Us", href: "/about-us" },
@@ -50,6 +72,14 @@ const SEARCH_INDEX = [
     href: "/our-locations",
     image: null,
     keywords: ["dealers", "dealership", "location", "buy", "store"],
+  },
+  {
+    id: "service-centers",
+    title: "Service Centers",
+    description: "Find an authorized ELFA EV service center near you",
+    href: "/service-centers",
+    image: null,
+    keywords: ["service", "service center", "maintenance", "repair", "warranty", "3s"],
   },
   {
     id: "financing",
@@ -95,9 +125,9 @@ const SEARCH_INDEX = [
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isProductsOpen, setIsProductsOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
-  const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
+  const [mobileOpenDropdown, setMobileOpenDropdown] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -141,7 +171,7 @@ export default function Header() {
 
   const closeMobile = () => {
     setIsMobileMenuOpen(false);
-    setIsMobileProductsOpen(false);
+    setMobileOpenDropdown(null);
   };
 
   const desktopNavLinks = navLinks.filter(l => l.href !== "/contact-us");
@@ -205,21 +235,35 @@ export default function Header() {
                   transition={{ duration: 0.2 }}
                   key={link.label}
                   className="relative"
-                  onMouseEnter={() => link.hasDropdown && setIsProductsOpen(true)}
-                  onMouseLeave={() => link.hasDropdown && setIsProductsOpen(false)}
+                  onMouseEnter={() => link.hasDropdown && setOpenDropdown(link.label)}
+                  onMouseLeave={() => link.hasDropdown && setOpenDropdown(null)}
                 >
                   {link.hasDropdown ? (
-                    <button
-                      type="button"
-                      className="font-roboto flex items-center gap-[2px] whitespace-nowrap rounded-full px-3 py-2 text-[12px] font-semibold tracking-[0.3px] text-white transition-all duration-300 bg-[#1a1a1a] hover:bg-[#CC5500] hover:text-white hover:border-[#CC5500] lg:px-4 lg:text-[13px]"
-                      style={{
-                        border: "1px solid rgba(255,255,255,0.05)",
-                      }}
-                      aria-expanded={isProductsOpen}
-                    >
-                      {link.label}
-                      <ChevronDown className="h-3 w-3 shrink-0" strokeWidth={2} />
-                    </button>
+                    link.href !== "#" ? (
+                      <Link
+                        href={link.href}
+                        className="font-roboto flex items-center gap-[2px] whitespace-nowrap rounded-full px-3 py-2 text-[12px] font-semibold tracking-[0.3px] text-white transition-all duration-300 bg-[#1a1a1a] hover:bg-[#CC5500] hover:text-white hover:border-[#CC5500] lg:px-4 lg:text-[13px]"
+                        style={{
+                          border: "1px solid rgba(255,255,255,0.05)",
+                        }}
+                        aria-expanded={openDropdown === link.label}
+                      >
+                        {link.label}
+                        <ChevronDown className="h-3 w-3 shrink-0" strokeWidth={2} />
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        className="font-roboto flex items-center gap-[2px] whitespace-nowrap rounded-full px-3 py-2 text-[12px] font-semibold tracking-[0.3px] text-white transition-all duration-300 bg-[#1a1a1a] hover:bg-[#CC5500] hover:text-white hover:border-[#CC5500] lg:px-4 lg:text-[13px]"
+                        style={{
+                          border: "1px solid rgba(255,255,255,0.05)",
+                        }}
+                        aria-expanded={openDropdown === link.label}
+                      >
+                        {link.label}
+                        <ChevronDown className="h-3 w-3 shrink-0" strokeWidth={2} />
+                      </button>
+                    )
                   ) : (
                     <Link
                       href={link.href}
@@ -234,28 +278,31 @@ export default function Header() {
 
                   {link.hasDropdown && (
                     <AnimatePresence>
-                      {isProductsOpen && (
+                      {openDropdown === link.label && (
                         <motion.div
                           initial={{ opacity: 0, y: 10, scale: 0.95 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 10, scale: 0.95 }}
                           transition={{ duration: 0.2, ease: "easeOut" }}
-                          className="absolute left-1/2 top-full mt-3 min-w-[180px] -translate-x-1/2 overflow-hidden rounded-[16px] border border-white/10 bg-[#1a1a1a]/95 p-2 shadow-[0_16px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+                          className="absolute left-1/2 top-full pt-3 min-w-[190px] -translate-x-1/2"
                         >
-                          {link.dropdown?.map((item) => (
-                            <Link
-                              key={item.label}
-                              href={item.href}
-                              className="font-roboto flex items-center gap-3 rounded-[8px] px-4 py-2.5 text-[13px] font-medium tracking-wide text-text-secondary transition-all hover:bg-white/5 hover:text-brand-primary group"
-                            >
-                              {item.icon && (
-                                <div className="relative flex h-5 w-7 shrink-0 items-center justify-center transition-transform group-hover:scale-110">
-                                  <Image src={item.icon} alt={item.label} fill className="object-contain opacity-80 transition-opacity group-hover:opacity-100" sizes="28px" />
-                                </div>
-                              )}
-                              <span className="mt-0.5">{item.label}</span>
-                            </Link>
-                          ))}
+                          <div className="overflow-hidden rounded-[16px] border border-white/10 bg-[#1a1a1a]/95 p-2 shadow-[0_16px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+                            {link.dropdown?.map((item) => (
+                              <Link
+                                key={item.label}
+                                href={item.href}
+                                onClick={() => setOpenDropdown(null)}
+                                className="font-roboto flex items-center gap-3 whitespace-nowrap rounded-[8px] px-4 py-2.5 text-[13px] font-medium tracking-wide text-text-secondary transition-all hover:bg-white/5 hover:text-brand-primary group"
+                              >
+                                {item.icon && (
+                                  <div className="relative flex h-5 w-7 shrink-0 items-center justify-center transition-transform group-hover:scale-110">
+                                    <Image src={item.icon} alt={item.label} fill className="object-contain opacity-80 transition-opacity group-hover:opacity-100" sizes="28px" />
+                                  </div>
+                                )}
+                                <span className="mt-0.5">{item.label}</span>
+                              </Link>
+                            ))}
+                          </div>
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -295,15 +342,29 @@ export default function Header() {
                         transition={{ duration: 0.2, ease: "easeOut" }}
                         className="absolute left-1/2 top-full mt-3 min-w-[180px] -translate-x-1/2 overflow-hidden rounded-[16px] border border-white/10 bg-[#1a1a1a]/95 p-2 shadow-[0_16px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl"
                       >
-                        {moreLinks.map((link) => (
-                          <Link
-                            key={link.label}
-                            href={link.href}
-                            className="font-roboto flex items-center rounded-[8px] px-4 py-2.5 text-[12px] font-medium tracking-wide text-text-secondary transition-all hover:bg-white/5 hover:text-brand-primary"
-                          >
-                            {link.label}
-                          </Link>
-                        ))}
+                        {moreLinks.flatMap((link) =>
+                          link.hasDropdown && link.dropdown
+                            ? link.dropdown.map((item) => (
+                                <Link
+                                  key={item.label}
+                                  href={item.href}
+                                  onClick={() => setIsMoreOpen(false)}
+                                  className="font-roboto flex items-center whitespace-nowrap rounded-[8px] px-4 py-2.5 text-[12px] font-medium tracking-wide text-text-secondary transition-all hover:bg-white/5 hover:text-brand-primary"
+                                >
+                                  {item.label}
+                                </Link>
+                              ))
+                            : [
+                                <Link
+                                  key={link.label}
+                                  href={link.href}
+                                  onClick={() => setIsMoreOpen(false)}
+                                  className="font-roboto flex items-center whitespace-nowrap rounded-[8px] px-4 py-2.5 text-[12px] font-medium tracking-wide text-text-secondary transition-all hover:bg-white/5 hover:text-brand-primary"
+                                >
+                                  {link.label}
+                                </Link>,
+                              ]
+                        )}
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -409,18 +470,22 @@ export default function Header() {
                     <>
                       <button
                         type="button"
-                        onClick={() => setIsMobileProductsOpen((v) => !v)}
+                        onClick={() =>
+                          setMobileOpenDropdown((prev) =>
+                            prev === link.label ? null : link.label
+                          )
+                        }
                         className="font-montserrat flex w-full items-center justify-between text-[26px] font-bold tracking-tight text-black"
-                        aria-expanded={isMobileProductsOpen}
+                        aria-expanded={mobileOpenDropdown === link.label}
                       >
                         {link.label}
                         <ChevronDown
-                          className={`h-7 w-7 transition-transform ${isMobileProductsOpen ? "rotate-180" : ""}`}
+                          className={`h-7 w-7 transition-transform ${mobileOpenDropdown === link.label ? "rotate-180" : ""}`}
                           strokeWidth={2.5}
                         />
                       </button>
                       <AnimatePresence>
-                        {isMobileProductsOpen && (
+                        {mobileOpenDropdown === link.label && (
                           <motion.div
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
