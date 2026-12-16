@@ -18,6 +18,7 @@ export type Dealer = {
   address: string;
   phones: string[];
   email?: string;
+  hours?: string;
   serviceCenter?: boolean;
   mapQuery?: string;
   mapLink?: string;
@@ -46,6 +47,7 @@ export const dealersByCity: Record<City, Dealer[]> = {
       name: "Flagship Store Karachi",
       address: "Plot 1-A, Shahra-e-Faisal, PECHS Extension Block 6, Karachi 74400",
       phones: ["021-111-113-532"],
+      hours: "Mon – Sun, 11:00 am – 10:00 pm",
       mapQuery: "ELFA Electric Flagship Store Shahra-e-Faisal Karachi",
     },
     {
@@ -378,7 +380,9 @@ function DealerCard({
         {!dealer.serviceCenter && (
           <div className="flex items-center gap-3">
             <Clock className="h-4 w-4 shrink-0 text-white/30" strokeWidth={1.5} />
-            <span className="font-roboto text-[13px] leading-snug text-white/50">Mon – Sat, 11:00 am – 8:00 pm</span>
+            <span className="font-roboto text-[13px] leading-snug text-white/50">
+              {dealer.hours ?? "Mon – Sat, 11:00 am – 8:00 pm"}
+            </span>
           </div>
         )}
       </div>
