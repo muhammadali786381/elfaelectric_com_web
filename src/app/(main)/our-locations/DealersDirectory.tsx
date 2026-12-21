@@ -163,8 +163,8 @@ export const dealersByCity: Record<City, Dealer[]> = {
       address: "Shop No. A-10, KDA Flats, Phase 2, Shadman Town No. 1, Karachi Central, North Karachi Town",
       phones: ["0371-8092332"],
       email: "info@genzmotors.com",
-      mapLink: "https://maps.app.goo.gl/ewHikCdc4fqUjCSE9",
-      coordinates: [24.9572952, 67.0600095],
+      mapLink: "https://maps.app.goo.gl/BcXbWid93gH2Dck7A",
+      coordinates: [24.9571342, 67.0600357],
     },
     {
       name: "Factory Price Shop",
@@ -275,7 +275,7 @@ export const dealersByCity: Record<City, Dealer[]> = {
     {
       name: "FK Business Solution",
       address: "Plot 10, Industrial Area Township, Distt. Bannu, KPK",
-      phones: ["0334-8858789"],
+      phones: ["0334-8860536", "0320-9158410"],
       email: "faheemkhan789@gmail.com",
       mapLink: "https://maps.app.goo.gl/HtmGNsvTEooohBpw8",
       coordinates: [33.013856, 70.69323],
