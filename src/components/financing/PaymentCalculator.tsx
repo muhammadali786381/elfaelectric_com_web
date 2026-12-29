@@ -2,13 +2,20 @@
 
 import { useMemo, useState } from "react";
 import { waslEv125Regions, type WaslEv125Region } from "@/data/wasl-ev125-plans";
-import { burjScootyPlans, waslScootyRegions } from "@/data/scooty-financing-plans";
+import {
+  burjScootyPlans,
+  waslScootyRegions,
+  wavetecScootyPlans,
+  womenScootyPlans,
+} from "@/data/scooty-financing-plans";
 import {
   BURJ_TERMS,
   FINANCING_PROVIDERS as PROVIDERS,
   burjEv125Plans,
   defaultFinancingSelection,
   formatFinancingAmount as formatRs,
+  wavetecEv125Plans,
+  womenEv125Plans,
   type BurjPlan,
   type BurjTerm,
   type FinancingNumbers as PlanNumbers,
@@ -18,7 +25,7 @@ import {
 
 /** Scraped from https://elfaelectric.com/financing-partners/ Payment Calculator */
 const PLAN_DATA: Record<
-  Exclude<ProviderId, "wasl" | "burj">,
+  Exclude<ProviderId, "wasl" | "burj" | "women" | "wavetec">,
   Record<string, PlanNumbers>
 > = {
   "asaan-ghar": {
@@ -44,28 +51,40 @@ export default function PaymentCalculator({ product = "ev-125", initialSelection
 }) {
   const [selection, onChange] = useState<FinancingSelection>(() => initialSelection ?? defaultFinancingSelection(product === "ev-1" ? "wasl" : "asaan-ghar"));
   const providers = PROVIDERS.filter(({ id }) => {
-    return product === "ev-125" || id === "wasl" || id === "burj";
+    return (
+      product === "ev-125" ||
+      id === "wasl" ||
+      id === "burj" ||
+      id === "women" ||
+      id === "wavetec"
+    );
   });
   const waslRegions = product === "ev-1" ? waslScootyRegions : waslEv125Regions;
   const burjPlans = product === "ev-1" ? burjScootyPlans : burjEv125Plans;
+  const womenPlans = product === "ev-1" ? womenScootyPlans : womenEv125Plans;
+  const wavetecPlans = product === "ev-1" ? wavetecScootyPlans : wavetecEv125Plans;
   const onProviderChange = (provider: ProviderId) => onChange(defaultFinancingSelection(provider));
   const { provider, plan, region, burjTerm } = selection;
   const waslRegion = waslRegions.find(item => item.id === region)!;
 
   const planIds = useMemo(() => {
+    if (provider === "women") return Object.keys(womenPlans);
+    if (provider === "wavetec") return Object.keys(wavetecPlans);
     if (provider === "burj") return BURJ_TERMS.map(String);
     if (provider === "wasl") return waslRegion.plans.map(item => item.id);
     return Object.keys(PLAN_DATA[provider]);
-  }, [provider, waslRegion]);
+  }, [provider, waslRegion, womenPlans, wavetecPlans]);
 
   const summary = useMemo((): PlanNumbers | null => {
+    if (provider === "women") return womenPlans[plan] ?? null;
+    if (provider === "wavetec") return wavetecPlans[plan] ?? null;
     if (provider === "burj") return burjPlans[burjTerm][plan as BurjPlan] ?? null;
     if (provider === "wasl") {
       const numbers = waslRegion.plans.find(item => item.id === plan);
       return numbers ? { ...numbers, total: numbers.downPayment + numbers.monthly * numbers.months } : null;
     }
     return PLAN_DATA[provider][plan] ?? null;
-  }, [provider, plan, waslRegion, burjTerm, burjPlans]);
+  }, [provider, plan, waslRegion, burjTerm, burjPlans, womenPlans, wavetecPlans]);
 
   const cards = summary
     ? [
@@ -122,6 +141,8 @@ export default function PaymentCalculator({ product = "ev-125", initialSelection
               {planIds.map((id) => (
                 <option key={id} value={id} className="bg-black text-white">
                   {provider === "burj" ? `${id} Months`
+                    : provider === "women" ? `${womenPlans[id].months} Months`
+                    : provider === "wavetec" ? `${wavetecPlans[id].months} Months`
                     : provider === "wasl" ? `${waslRegion.plans.find(item => item.id === id)!.months} Months`
                     : `Plan ${id}`}
                 </option>
