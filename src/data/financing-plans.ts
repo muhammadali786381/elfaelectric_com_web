@@ -5,6 +5,8 @@ export const FINANCING_PROVIDERS = [
   { id: "qist-baazar", label: "QIST BAAZAR" },
   { id: "wasl", label: "WASL" },
   { id: "burj", label: "BURJ" },
+  { id: "women", label: "WOMEN" },
+  { id: "wavetec", label: "WAVETEC" },
 ] as const;
 
 export type ProviderId = (typeof FINANCING_PROVIDERS)[number]["id"];
@@ -17,6 +19,16 @@ export type FinancingNumbers = {
   monthly: number;
   months: number;
   total: number;
+};
+
+export const womenEv125Plans: Record<string, FinancingNumbers> = {
+  "1": { downPayment: 45000, monthly: 16000, months: 24, total: 429000 },
+  "2": { downPayment: 45000, monthly: 29800, months: 12, total: 402600 },
+};
+
+export const wavetecEv125Plans: Record<string, FinancingNumbers> = {
+  "1": { downPayment: 55000, monthly: 16000, months: 24, total: 439000 },
+  "2": { downPayment: 55000, monthly: 29800, months: 12, total: 412600 },
 };
 
 export type FinancingSelection = {

@@ -1,5 +1,15 @@
 import type { BurjTerm, BurjPlan, FinancingNumbers } from "./financing-plans";
 
+export const womenScootyPlans: Record<string, FinancingNumbers> = {
+  "1": { downPayment: 30000, monthly: 11000, months: 24, total: 294000 },
+  "2": { downPayment: 30000, monthly: 20000, months: 12, total: 270000 },
+};
+
+export const wavetecScootyPlans: Record<string, FinancingNumbers> = {
+  "1": { downPayment: 40000, monthly: 11000, months: 24, total: 304000 },
+  "2": { downPayment: 40000, monthly: 20000, months: 12, total: 280000 },
+};
+
 // Verified against https://elfaelectric.com/scooty-instalment/ on 2026-10-28.
 export const waslScootyRegions = [
   { id: "sindh", name: "Sindh", plans: [
